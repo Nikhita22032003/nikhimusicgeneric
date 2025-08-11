@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Genre Leaderboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 300% 300%;
+            animation: gradientBG 10s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        canvas {
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            animation: slideUp 1.5s ease;
+        }
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        @keyframes slideUp {
+            from {transform: translateY(20px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎵 Genre Prediction Leaderboard</h1>
+
+    <div class="chart-container">
+        <canvas id="barChart"></canvas>
+        <canvas id="donutChart"></canvas>
+    </div>
+
+    <script>
+       
+  window.genres = {{ genres | tojson }};
+window.counts = {{ counts | tojson }};
+
+
+// then outside this you can use window.genres and window.counts
+
+
+        // Bar Chart
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: window.genres,
+                datasets: [{
+                    label: 'Prediction Count',
+                    data:  window.counts,
+                    backgroundColor: [
+                        '#ff6384', '#36a2eb', '#ffcd56', '#4bc0c0', '#9966ff'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                animation: { duration: 2000, easing: 'easeOutBounce' }
+            }
+        });
+
+        // Donut Chart
+        new Chart(document.getElementById('donutChart'), {
+            type: 'doughnut',
+            data: {
+                labels:  window.genres,
+                datasets: [{
+                    data:  window.counts,
+                    backgroundColor: [
+                        '#ff6384', '#36a2eb', '#ffcd56', '#4bc0c0', '#9966ff'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } },
+                animation: { animateScale: true, duration: 2000 }
+            }
+        }); 
+    </script>
+    <script src="yourScript.js"></script>
+</body>
+</html>

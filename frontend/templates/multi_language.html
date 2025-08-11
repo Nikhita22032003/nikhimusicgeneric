@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Language Support</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        padding: 30px;
+        transition: background 1s ease;
+    }
+    h1 {
+        font-size: 2.5rem;
+        transition: opacity 0.5s ease;
+    }
+    p {
+        font-size: 1.2rem;
+        transition: opacity 0.5s ease;
+    }
+    select {
+        padding: 10px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: none;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+    .fade {
+        opacity: 0;
+    }
+</style>
+</head>
+<body>
+    <h1 id="title">{{ translations[default_lang]["title"] }}</h1>
+    <p id="tagline">{{ translations[default_lang]["tagline"] }}</p>
+
+    <label for="language">🌍 Select Language:</label>
+    <select id="language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="es">Español</option>
+    </select>
+
+    <h2 style="margin-top:40px;">🎶 Genre Descriptions</h2>
+    <p id="genre-pop">{{ translations[default_lang]["genre_desc"]["Pop"] }}</p>
+    <p id="genre-rock">{{ translations[default_lang]["genre_desc"]["Rock"] }}</p>
+
+    <script>
+        document.getElementById("language").addEventListener("change", function() {
+            const selectedLang = this.value;
+            // Fade out text
+            document.getElementById("title").classList.add("fade");
+            document.getElementById("tagline").classList.add("fade");
+
+            setTimeout(() => {
+                fetch("/get_translation", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ lang: selectedLang })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("title").textContent = data.title;
+                    document.getElementById("tagline").textContent = data.tagline;
+                    document.getElementById("genre-pop").textContent = data.genre_desc.Pop;
+                    document.getElementById("genre-rock").textContent = data.genre_desc.Rock;
+
+                    // Fade back in
+                    document.getElementById("title").classList.remove("fade");
+                    document.getElementById("tagline").classList.remove("fade");
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>

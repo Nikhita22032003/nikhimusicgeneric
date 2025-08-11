@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User History</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        header {
+            padding: 30px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            animation: slideDown 1.2s ease;
+        }
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        th {
+            background: rgba(255,255,255,0.2);
+            text-transform: uppercase;
+        }
+        tr:hover {
+            background: rgba(255,255,255,0.2);
+            transition: background 0.3s ease;
+        }
+        .btn {
+            background: white;
+            color: #ff758c;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            margin-top: 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📜 User Prediction History</h1>
+    </header>
+
+    {% if history %}
+    <table>
+        <tr>
+            <th>Date/Time</th>
+            <th>File Name</th>
+            <th>Predicted Genre</th>
+            <th>Confidence</th>
+        </tr>
+        {% for row in history %}
+        <tr>
+            <td>{{ row.datetime }}</td>
+            <td>{{ row.file_name }}</td>
+            <td>{{ row.predicted_genre }}</td>
+            <td>{{ row.confidence }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form action="/download_history" method="GET">
+        <button class="btn">⬇ Download CSV</button>
+    </form>
+    {% else %}
+    <p>No predictions yet! Try uploading a song first.</p>
+    {% endif %}
+</body>
+</html>
